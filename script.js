@@ -117,6 +117,30 @@ function applyReleaseSchedule() {
 
 applyReleaseSchedule();
 
+const reasonButtons = document.querySelectorAll("[data-reason-button]");
+const reasonsComplete = document.querySelector("[data-reasons-complete]");
+
+function updateReasonsComplete() {
+  if (!reasonsComplete || reasonButtons.length === 0) {
+    return;
+  }
+
+  const allOpen = Array.from(reasonButtons).every((button) =>
+    button.classList.contains("is-open")
+  );
+  reasonsComplete.hidden = !allOpen;
+}
+
+for (const button of reasonButtons) {
+  button.addEventListener("click", () => {
+    button.classList.add("is-open");
+    button.setAttribute("aria-expanded", "true");
+    updateReasonsComplete();
+  });
+}
+
+updateReasonsComplete();
+
 const soundtrack = [
   {
     title: "Say You Won't Let Go",
