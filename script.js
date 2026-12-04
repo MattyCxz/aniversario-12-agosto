@@ -48,7 +48,7 @@ function getReleaseClock() {
   const preview = params.get("preview");
 
   if (preview === "all") {
-    return new Date("2026-08-13T12:00:00");
+    return new Date("2026-12-13T12:00:00");
   }
 
   if (/^\d{4}-\d{2}-\d{2}$/.test(preview || "")) {
